@@ -1,10 +1,10 @@
 import os
 from environs import Env
 
-PROJECT_MAP = os.path.dirname(os.path.abspath(__file__))
+PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 env = Env()
-env.read_env(os.path.join(PROJECT_MAP, ".env"))
+env.read_env(os.path.join(PROJECT_DIR, ".env"))
 
-DB_PATH = os.path.join(PROJECT_MAP, env.str("DB_PATH"))
+DB_PATH = os.path.join(PROJECT_DIR, env.str("DB_PATH"))
 

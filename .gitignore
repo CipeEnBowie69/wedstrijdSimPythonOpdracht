@@ -1,18 +1,18 @@
 # virtuele omgeving
 .venv/
 
-# instellingen en geheimen
+# settings/secrets
 .env
 
 # database
 *.db
 *.sqlite3
 
-# gecompileerde bestanden
+# compiled
 __pycache__/
 *.py[cod]
 
-# Spyder-projectinstellingen
+# spyder specific
 .spyproject/
 
 # exports
