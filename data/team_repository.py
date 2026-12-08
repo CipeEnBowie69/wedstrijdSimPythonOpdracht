@@ -1,3 +1,6 @@
+import sqlite3
+
+from domain.exceptions import DuplicateTeamError
 from data.database import get_connection
 from domain.models import Team
 
@@ -12,6 +15,8 @@ class TeamRepository:
                 (name, attack, defense),
             )
             conn.commit()
+        except sqlite3.IntegrityError as err:
+            raise DuplicateTeamError(f"A team named '{name}' already exists.") from err
         finally:
             conn.close()
         return Team(name, attack, defense, cursor.lastrowid)
@@ -37,3 +42,4 @@ class TeamRepository:
         finally:
             conn.close()
         return cursor.rowcount == 1
+
