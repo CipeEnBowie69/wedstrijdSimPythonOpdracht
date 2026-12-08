@@ -6,7 +6,7 @@ def get_connection():
     conn.execute("PRAGMA foreign_keys = ON") #♥ensures FK must exist when reffed
     return conn
 
-def create_tabels():
+def create_tables():
     conn = get_connection()
     try:
         conn.execute("""
