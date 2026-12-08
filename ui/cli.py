@@ -2,6 +2,7 @@ from domain.exceptions import DuplicateTeamError, InvalidMatchError
 from data.team_repository import TeamRepository
 from data.match_repository import MatchRepository
 from services.competition import simulate_next_matchday
+from services.report import EXPORT_PATH, export_matches
 
 
 def ask_int(prompt: str, minimum: int, maximum: int, default: int | None = None) -> int:
@@ -126,6 +127,14 @@ def simulate_matchday(team_repo: TeamRepository, match_repo: MatchRepository) ->
     print(f"Results of matchday {matchday}:")
     print_matches(played, teams_by_id)
     
+def export_matches_csv(team_repo: TeamRepository, match_repo: MatchRepository) -> None:
+    try:
+        count = export_matches(team_repo, match_repo)
+    except PermissionError:
+        print(f"Cannot write {EXPORT_PATH}. Is it open in Excel? Close it and try again.")
+        return
+    print(f"Exported {count} matches to {EXPORT_PATH}.")
+    
     
 def run() -> None:
     team_repo = TeamRepository()
@@ -138,8 +147,9 @@ def run() -> None:
         print("4. List matches")
         print("5. Add match")
         print("6. Simulate next matchday")
+        print("7. Export matches to CSV")
         print("0. Quit")
-        choice = ask_int("Choice: ", 0, 6)
+        choice = ask_int("Choice: ", 0, 7)
         if choice == 1:
             show_teams(team_repo)
         elif choice == 2:
@@ -152,6 +162,8 @@ def run() -> None:
             add_match(team_repo, match_repo)
         elif choice == 6:
             simulate_matchday(team_repo, match_repo)
+        elif choice == 7:
+            export_matches_csv(team_repo, match_repo)
         else:
             print("Goodbye.")
             break
